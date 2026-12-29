@@ -203,19 +203,19 @@ class RealSaneDevice(SaneDevice):
 
     def close(self):
         if self.__dev is not None:
-            sane.__dev.close()
+            self.__dev.close()
 
     def start(self):
         if self.__dev is not None:
-            sane.__dev.start()
+            self.__dev.start()
 
     def snap(self):
         if self.__dev is not None:
-            sane.__dev.snap()
+            return self.__dev.snap()
 
     def cancel(self):
         if self.__dev is not None:
-            sane.__dev.cancel()
+            self.__dev.cancel()
 
 
 class Sane:
@@ -248,7 +248,7 @@ class Sane:
             yield MockSaneDevice()
         else:
             for devName, devVendor, devModel, devType in sane.get_devices(localOnly=localOnly):
-                yield RealSaneDevicec(devName, devVendor, devModel, devType)
+                yield RealSaneDevice(devName, devVendor, devModel, devType)
 
 
 def scan_frame(dev, f, fileName=None):
